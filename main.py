@@ -27,7 +27,7 @@ MIN_VOLUME_USDT = 1000000
 ST_LENGTH = 10
 ST_MULTIPLIER = 3
 
-PROXY = "http://uzdohxgn:6kxh4abhvzi0@45.38.107.97:6014"  # ← 改成你的代理
+PROXY = "http://7eexn9z5ymoj:cfl0fzv46338i76@216.26.248.246:3129"  # ← 改成你的代理
 # ============================================
 
 exchange = ccxt.binance({
