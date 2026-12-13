@@ -6,7 +6,7 @@ import time
 from datetime import datetime
 
 # ================== 配置区 ==================
-DISCORD_WEBHOOK = "https://discord.com/api/webhooks/https://discord.com/api/webhooks/1581663795967697038/xVUYiqpRHgdfbPtQsmBsTvt6sA6xfvEMvl-NNphEtlFeDRuBt44J72dSdob2B0fYYysM "  # ← 改这里
+DISCORD_WEBHOOK = "https://discord.com/api/webhooks/1581663795967697038/xVUYiqpRHgdfbPtQsmBsTvt6sA6xfvEMvl-NNphEtlFeDRuBt44J72dSdob2B0fYYysM "  # ← 改这里
 
 # 周期映射：代码 -> 中文显示
 TIMEFRAME_MAP = {
