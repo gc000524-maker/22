@@ -4,10 +4,9 @@ import pandas_ta as ta
 import requests
 import time
 from datetime import datetime
-import os
 
 # ================== 配置区 ==================
-DISCORD_WEBHOOK = os.getenv("DISCORD_WEBHOOK", "")
+DISCORD_WEBHOOK = "https://discord.com/api/webhooks/https://discord.com/api/webhooks/1581663795967697038/xVUYiqpRHgdfbPtQsmBsTvt6sA6xfvEMvl-NNphEtlFeDRuBt44J72dSdob2B0fYYysM "  # ← 改这里
 
 # 周期映射：代码 -> 中文显示
 TIMEFRAME_MAP = {
@@ -22,6 +21,7 @@ TIMEFRAME_MAP = {
 }
 
 TIMEFRAMES = list(TIMEFRAME_MAP.keys())
+
 LOOKBACK = 100
 SCAN_INTERVAL = 90
 MIN_VOLUME_USDT = 300000
@@ -29,24 +29,19 @@ MIN_VOLUME_USDT = 300000
 ST_LENGTH = 10
 ST_MULTIPLIER = 3
 
-PROXY = os.getenv("BINANCE_PROXY", "")
+PROXY = "http://uzdohxgn:6kxh4abhvzi0@45.38.107.97:6014"  # ← 改成你的代理
 # ============================================
 
-exchange_options = {
+exchange = ccxt.binance({
     'enableRateLimit': True,
     'options': {'defaultType': 'future'},
-}
-if PROXY:
-    exchange_options['proxies'] = {
+    'proxies': {
         'http': PROXY,
         'https': PROXY,
     }
-exchange = ccxt.binance(exchange_options)
+})
 
 def send_discord(msg):
-    if not DISCORD_WEBHOOK:
-        print("推送失败: 未配置 DISCORD_WEBHOOK")
-        return
     try:
         r = requests.post(DISCORD_WEBHOOK, json={
             "content": msg,
@@ -102,9 +97,10 @@ def scan():
                     signal = check_supertrend_reversal(df)
                     if signal:
                         price = df['close'].iloc[-1]
+                        tf_cn = TIMEFRAME_MAP.get(tf, tf)
                         msg = (
                             f"**{symbol}**\n"
-                            f"周期: **{tf}**\n"
+                            f"周期: **{tf_cn}**\n"
                             f"**{signal}**\n"
                             f"价格: `{price:.4f}`\n"
                             f"24h成交额: `{volume/1e6:.1f}M`"
@@ -121,9 +117,9 @@ def scan():
 
     print(f"[{datetime.now()}] 本轮完成\n")
 
-if __name__ == "__main__":
+if name == "__main__":
     print("趋势反转监控已启动")
-    print(f"监控周期: {TIMEFRAMES}")
+    print(f"监控周期: {list(TIMEFRAME_MAP.values())}")
     while True:
         try:
             scan()
