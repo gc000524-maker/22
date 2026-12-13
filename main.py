@@ -4,9 +4,10 @@ import pandas_ta as ta
 import requests
 import time
 from datetime import datetime
+import os
 
 # ================== 配置区 ==================
-DISCORD_WEBHOOK = "https://discord.com/api/webhooks/https://discord.com/api/webhooks/1581663795967697038/xVUYiqpRHgdfbPtQsmBsTvt6sA6xfvEMvl-NNphEtlFeDRuBt44J72dSdob2B0fYYysM "  # ← 改这里
+DISCORD_WEBHOOK = os.getenv("DISCORD_WEBHOOK", "")
 
 TIMEFRAMES = ["5m", "15m", "30m", "1h", "4h", "1d", "1w", "1M"]
 
@@ -17,19 +18,24 @@ MIN_VOLUME_USDT = 300000
 ST_LENGTH = 10
 ST_MULTIPLIER = 3
 
-PROXY = "http://uzdohxgn:6kxh4abhvzi0@45.38.107.97:6014"  # ← 改成你的代理
+PROXY = os.getenv("BINANCE_PROXY", "")
 # ============================================
 
-exchange = ccxt.binance({
+exchange_options = {
     'enableRateLimit': True,
     'options': {'defaultType': 'future'},
-    'proxies': {
+}
+if PROXY:
+    exchange_options['proxies'] = {
         'http': PROXY,
         'https': PROXY,
     }
-})
+exchange = ccxt.binance(exchange_options)
 
 def send_discord(msg):
+    if not DISCORD_WEBHOOK:
+        print("推送失败: 未配置 DISCORD_WEBHOOK")
+        return
     try:
         r = requests.post(DISCORD_WEBHOOK, json={
             "content": msg,
@@ -104,7 +110,7 @@ def scan():
 
     print(f"[{datetime.now()}] 本轮完成\n")
 
-if name == "__main__":
+if __name__ == "__main__":
     print("趋势反转监控已启动")
     print(f"监控周期: {TIMEFRAMES}")
     while True:
