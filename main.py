@@ -9,8 +9,19 @@ import os
 # ================== 配置区 ==================
 DISCORD_WEBHOOK = os.getenv("DISCORD_WEBHOOK", "")
 
-TIMEFRAMES = ["5m", "15m", "30m", "1h", "4h", "1d", "1w", "1M"]
+# 周期映射：代码 -> 中文显示
+TIMEFRAME_MAP = {
+    "5m": "5分钟",
+    "15m": "15分钟",
+    "30m": "30分钟",
+    "1h": "1小时",
+    "4h": "4小时",
+    "1d": "日线",
+    "1w": "周线",
+    "1M": "月线",
+}
 
+TIMEFRAMES = list(TIMEFRAME_MAP.keys())
 LOOKBACK = 100
 SCAN_INTERVAL = 90
 MIN_VOLUME_USDT = 300000
