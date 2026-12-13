@@ -12,19 +12,17 @@ DISCORD_WEBHOOK = "https://discord.com/api/webhooks/1581717307665948854/mp51UhuX
 TIMEFRAME_MAP = {
     "5m": "5分钟",
     "15m": "15分钟",
-    "30m": "30分钟",
     "1h": "1小时",
     "4h": "4小时",
     "1d": "日线",
     "1w": "周线",
-    "1M": "月线",
 }
 
 TIMEFRAMES = list(TIMEFRAME_MAP.keys())
 
 LOOKBACK = 100
 SCAN_INTERVAL = 90
-MIN_VOLUME_USDT = 300000
+MIN_VOLUME_USDT = 1000000
 
 ST_LENGTH = 10
 ST_MULTIPLIER = 3
