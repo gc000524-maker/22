@@ -117,7 +117,7 @@ def scan():
 
     print(f"[{datetime.now()}] 本轮完成\n")
 
-if name == "__main__":
+if __name_ == "__main__":
     print("趋势反转监控已启动")
     print(f"监控周期: {list(TIMEFRAME_MAP.values())}")
     while True:
